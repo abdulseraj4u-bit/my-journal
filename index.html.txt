@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Private Trading Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Auth Screen (Login/Signup) -->
+    <div id="auth-screen" class="screen">
+        <div class="auth-box">
+            <h2 id="auth-title">Welcome Trader</h2>
+            <div id="auth-message" class="error-msg"></div>
+            
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <input type="password" id="confirm-password" placeholder="Confirm Password" class="hidden">
+            
+            <button id="primary-auth-btn" onclick="handleAuth()">Login</button>
+            <p id="toggle-auth-text">New here? <span onclick="toggleAuthMode()">Create local credentials</span></p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Screen -->
+    <div id="dashboard-screen" class="screen hidden">
+        <header>
+            <h1>⚡ Trading Paradise Dashboard</h1>
+            <button onclick="logout()" class="logout-btn">Secure Logout</button>
+        </header>
+
+        <!-- Goals Section -->
+        <div class="grid-container">
+            <div class="card bg-dark">
+                <h3>🎯 Performance Targets</h3>
+                <div class="goal-item"><strong>1-Week Target:</strong> <span class="text-green">+5% Account Growth</span></div>
+                <div class="goal-item"><strong>1-Month Target:</strong> <span class="text-green">+20% Return on Capital</span></div>
+                <div class="goal-item"><strong>Max Daily Risk Limit:</strong> <span class="text-red">-2% Maximum</span></div>
+                <div class="goal-item"><strong>Mindset Rule:</strong> Protect capital first, chase profits second.</div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="card bg-dark">
+                <h3>📊 Journal Analytics</h3>
+                <div class="stat-row"><span>Total P&L:</span> <span id="total-pl">$0.00</span></div>
+                <div class="stat-row"><span>Win Rate:</span> <span id="win-rate">0%</span></div>
+                <div class="stat-row"><span>Green Days:</span> <span id="green-days" class="text-green">0</span></div>
+                <div class="stat-row"><span>Red Days:</span> <span id="red-days" class="text-red">0</span></div>
+            </div>
+        </div>
+
+        <!-- Journal Input & Grid -->
+        <div class="card bg-dark journal-section">
+            <h3>📝 Quick Log Daily P&L</h3>
+            <div class="journal-inputs">
+                <input type="date" id="log-date">
+                <input type="number" id="log-amount" placeholder="P&L Amount (e.g. 50 or -30)">
+                <textarea id="log-notes" placeholder="Notes (Strategy used, mistakes, emotions...)"></textarea>
+                <div class="btn-group">
+                    <button onclick="addLog(true)" class="btn-green">🟢 Log Green Day</button>
+                    <button onclick="addLog(false)" class="btn-red">🔴 Log Red Day</button>
+                </div>
+            </div>
+
+            <h3>📅 History Logs</h3>
+            <div id="logs-list" class="logs-container">
+                <!-- Log items will pop up here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
